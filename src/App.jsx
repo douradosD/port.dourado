@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿﻿import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -54,6 +54,8 @@ const technologies = [
   {
     name: 'GitHub',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
+    iconWrapperClass: 'bg-white',
+    iconClass: 'brightness-0',
   },
   {
     name: 'Codewars',
@@ -403,8 +405,14 @@ function App() {
                 className="group rounded-[1.5rem] border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:-translate-y-1.5 hover:border-emerald-300/40 hover:bg-emerald-300/8"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950/80 ring-1 ring-white/10">
-                    <img src={technology.icon} alt={technology.name} className="h-8 w-8" />
+                  <div
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950/80 ring-1 ring-white/10 ${technology.iconWrapperClass ?? ''}`}
+                  >
+                    <img
+                      src={technology.icon}
+                      alt={technology.name}
+                      className={`h-8 w-8 ${technology.iconClass ?? ''}`}
+                    />
                   </div>
                   <div>
                     <h3 className="font-semibold text-white">{technology.name}</h3>
@@ -600,4 +608,3 @@ function App() {
 }
 
 export default App
-
